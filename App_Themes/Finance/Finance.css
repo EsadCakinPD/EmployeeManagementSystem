@@ -1,0 +1,9 @@
+/* Finance department theme - green */
+:root {
+    --primary: #1e6b45;
+    --primary-dark: #154d31;
+    --page-bg: #eef6f1;
+    --glow-1: rgba(64, 168, 110, .33);
+    --glow-2: rgba(30, 107, 69, .22);
+    --focus: rgba(30, 107, 69, .22);
+}
