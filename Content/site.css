@@ -1,0 +1,178 @@
+/* Shared, mobile-first layout with a light "glassmorphism" style (AC 2.1).
+   Colours come from CSS variables defined by each department theme
+   in App_Themes/<Department>/<Department>.css. */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    color: #1f2933;
+    /* Plain light background with two soft colour glows */
+    background:
+        radial-gradient(circle at 12% 18%, var(--glow-1, rgba(51, 78, 104, .30)), transparent 42%),
+        radial-gradient(circle at 88% 78%, var(--glow-2, rgba(51, 78, 104, .22)), transparent 45%),
+        var(--page-bg, #f4f6f8);
+    background-attachment: fixed;
+}
+
+/* ---------- Reusable glass surface ---------- */
+.site-header, .card {
+    background: rgba(255, 255, 255, .55);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .75);
+    box-shadow: 0 8px 32px rgba(31, 41, 51, .08);
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+    position: sticky;
+    top: 12px;
+    z-index: 10;
+    margin: 12px;
+    padding: 12px 18px;
+    border-radius: 16px;
+}
+.brand { font-size: 1.2rem; font-weight: 700; color: var(--primary, #334e68); }
+
+.header-tools { margin-top: 8px; }
+
+.menu-toggle {
+    background: rgba(255, 255, 255, .6);
+    color: var(--primary, #334e68);
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.main-nav { display: none; flex-direction: column; margin: 8px 0; }
+.main-nav.open { display: flex; }
+.main-nav a {
+    color: #1f2933;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+.main-nav a:hover, .main-nav a:focus { background: rgba(255, 255, 255, .7); color: var(--primary, #334e68); }
+
+.user-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: .9rem;
+}
+.user-area select {
+    padding: 5px 8px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .7);
+}
+.admin-name { color: #52606d; }
+
+/* ---------- Content ---------- */
+.container { max-width: 1100px; margin: 0 auto; padding: 8px 16px 16px; }
+h1 { color: var(--primary, #334e68); font-size: 1.6rem; margin: 16px 0; }
+h2 { font-size: 1.1rem; margin-top: 0; }
+
+.card {
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+}
+.card.narrow { max-width: 420px; margin: 48px auto 24px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; margin-bottom: 16px; }
+.grid-2 .card { margin-bottom: 0; }
+
+.form-grid { display: grid; grid-template-columns: 1fr; gap: 0 16px; }
+.field { margin-bottom: 12px; }
+.field label { display: block; font-weight: 600; margin-bottom: 4px; font-size: .95rem; }
+.field input, .field select {
+    width: 100%;
+    padding: 9px 12px;
+    font-size: 1rem;
+    color: #1f2933;
+    background: rgba(255, 255, 255, .75);
+    border: 1px solid rgba(31, 41, 51, .12);
+    border-radius: 10px;
+}
+.field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--primary, #334e68);
+    box-shadow: 0 0 0 3px var(--focus, rgba(51, 78, 104, .2));
+}
+.search-row { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.search-row .field { flex: 1 1 160px; margin-bottom: 0; }
+
+/* Buttons: the class "btn" is applied to every asp:Button by the theme skin */
+.btn, .link-button {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary, #334e68), var(--primary-dark, #243b53));
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px var(--focus, rgba(51, 78, 104, .25));
+}
+.btn:hover, .link-button:hover { filter: brightness(1.1); }
+.user-area .btn {
+    background: rgba(255, 255, 255, .7);
+    color: var(--primary, #334e68);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: none;
+    padding: 6px 12px;
+    font-size: .9rem;
+}
+
+/* ---------- Messages ---------- */
+.error { color: #b42318; font-weight: 600; }
+.success { color: #067647; font-weight: 600; }
+.validation-summary {
+    color: #b42318;
+    background: rgba(254, 243, 242, .8);
+    border: 1px solid rgba(253, 162, 155, .8);
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+}
+.validation-summary ul { margin: 4px 0 0 18px; padding: 0; }
+.hint { color: #52606d; font-size: .9rem; }
+
+/* ---------- Table (GridView) ---------- */
+.table-wrap { overflow-x: auto; }   /* the table scrolls sideways on phones */
+.grid { width: 100%; border-collapse: collapse; min-width: 560px; }
+.grid th {
+    color: var(--primary, #334e68);
+    text-align: left;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    padding: 10px 8px;
+    border-bottom: 2px solid var(--focus, rgba(51, 78, 104, .25));
+}
+.grid td { padding: 10px 8px; border-bottom: 1px solid rgba(31, 41, 51, .08); }
+.grid tr:hover td { background: rgba(255, 255, 255, .6); }
+.grid a { color: var(--primary, #334e68); font-weight: 600; }
+
+.site-footer { text-align: center; color: #52606d; font-size: .85rem; padding: 16px; }
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 768px) {
+    .site-header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 16px 24px; }
+    .header-tools { display: flex; flex: 1; align-items: center; gap: 16px; margin-top: 0; }
+    .menu-toggle { display: none; }
+    .main-nav, .main-nav.open { display: flex; flex-direction: row; gap: 4px; margin: 0; }
+    .user-area { margin: 0 0 0 auto; }
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: 1fr 1fr; }
+}
