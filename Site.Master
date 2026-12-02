@@ -1,0 +1,60 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="EmployeeManagementSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <%-- Viewport meta tag: makes the layout mobile friendly (AC 2.1) --%>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Management System</title>
+    <link href="~/Content/site.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="site-header">
+            <div class="brand">Employee Management System</div>
+
+            <asp:Panel ID="pnlUser" runat="server" CssClass="header-tools" Visible="false">
+                <%-- AC 2.3 - client-side navigation: the browser opens these pages
+                     itself, without a postback to the server --%>
+                <button type="button" class="menu-toggle" aria-expanded="false"
+                        aria-controls="mainNav" onclick="toggleMenu(this)">&#9776; Menu</button>
+                <nav id="mainNav" class="main-nav">
+                    <a href="Dashboard.aspx">Dashboard</a>
+                    <a href="EmployeeDetails.aspx">Employee Details</a>
+                </nav>
+
+                <div class="user-area">
+                    <label for="<%= ddlTheme.ClientID %>">Department theme</label>
+                    <asp:DropDownList ID="ddlTheme" runat="server" AutoPostBack="true"
+                        OnSelectedIndexChanged="ddlTheme_SelectedIndexChanged">
+                        <asp:ListItem Value="IT">IT</asp:ListItem>
+                        <asp:ListItem Value="HR">HR</asp:ListItem>
+                        <asp:ListItem Value="Finance">Finance</asp:ListItem>
+                    </asp:DropDownList>
+                    <asp:Label ID="lblAdmin" runat="server" CssClass="admin-name" />
+                    <asp:Button ID="btnLogout" runat="server" Text="Log out"
+                        CausesValidation="false" OnClick="btnLogout_Click" />
+                </div>
+            </asp:Panel>
+        </header>
+
+        <main class="container">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+
+        <footer class="site-footer">
+            Employee Management System &middot; Esad Cakin &middot; C# .NET Programming
+        </footer>
+    </form>
+
+    <script>
+        // Opens and closes the navigation menu on small screens
+        function toggleMenu(button) {
+            var nav = document.getElementById('mainNav');
+            var isOpen = nav.classList.toggle('open');
+            button.setAttribute('aria-expanded', isOpen);
+        }
+    </script>
+</body>
+</html>
