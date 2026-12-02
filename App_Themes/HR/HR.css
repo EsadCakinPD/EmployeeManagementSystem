@@ -1,0 +1,9 @@
+/* HR department theme - purple */
+:root {
+    --primary: #6b2f6b;
+    --primary-dark: #4f224f;
+    --page-bg: #f5eff6;
+    --glow-1: rgba(178, 92, 178, .33);
+    --glow-2: rgba(107, 47, 107, .22);
+    --focus: rgba(107, 47, 107, .22);
+}
