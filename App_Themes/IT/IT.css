@@ -1,0 +1,9 @@
+/* IT department theme - blue */
+:root {
+    --primary: #1f4e79;
+    --primary-dark: #163a5a;
+    --page-bg: #eef3f8;
+    --glow-1: rgba(56, 132, 204, .35);
+    --glow-2: rgba(31, 78, 121, .25);
+    --focus: rgba(31, 78, 121, .22);
+}
