@@ -1,0 +1,2 @@
+<asp:Button runat="server" CssClass="btn" />
+<asp:GridView runat="server" CssClass="grid" GridLines="None" />
